@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoxControl — Голосовое управление будущего</title>
+  <meta name="description" content="Интерактивная панель управления с интеграцией Web Speech API для распознавания голосовых команд и озвучивания ответов в реальном времени.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-space">
+  <div class="glow-container">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <div class="logo-icon">🎙️</div>
+        <div class="logo-text">
+          <h1>VoxControl</h1>
+          <span class="subtitle">Интеллектуальная панель управления</span>
+        </div>
+      </div>
+      <div class="status-badge-container">
+        <div id="status-indicator" class="status-badge idle">
+          <span class="status-dot"></span>
+          <span id="status-text">Ожидание команды</span>
+        </div>
+        <div class="theme-selector">
+          <button id="btn-theme-space" class="theme-btn active" title="Космическая тема">🌌 Space</button>
+          <button id="btn-theme-dark" class="theme-btn" title="Темная тема">🌙 Dark</button>
+          <button id="btn-theme-light" class="theme-btn" title="Светлая тема">☀️ Light</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <!-- Left Panel: Voice Control Center -->
+      <section class="panel control-panel glass" aria-labelledby="control-panel-title">
+        <h2 id="control-panel-title" class="sr-only">Центр управления голосом</h2>
+        
+        <div class="mic-section">
+          <button id="btn-mic" class="mic-button" aria-label="Включить распознавание голоса">
+            <span class="mic-glow"></span>
+            <svg class="mic-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 14C13.66 14 15 12.66 15 11V5C15 3.34 13.66 2 12 2C10.34 2 9 3.34 9 5V11C9 12.66 10.34 14 12 14Z" fill="currentColor"/>
+              <path d="M19 11C19 14.87 15.8 18 12 18C8.2 18 5 14.87 5 11H3C3 15.52 6.28 19.3 10.5 19.9V22H13.5V19.9C17.72 19.3 21 15.52 21 11H19Z" fill="currentColor"/>
+            </svg>
+          </button>
+          <p class="mic-instruction">Нажмите на микрофон или скажите <span class="highlight">«привет»</span> для активации</p>
+        </div>
+
+        <!-- Voice Waves Visualizer -->
+        <div class="visualizer-container" id="visualizer">
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+        </div>
+
+        <!-- Transcript Display -->
+        <div class="transcript-box">
+          <h3>Распознанный текст:</h3>
+          <div id="transcript-result" class="transcript-placeholder">
+            Нажмите кнопку «Микрофон» и начните говорить...
+          </div>
+        </div>
+
+        <!-- Command feedback -->
+        <div class="feedback-box" id="feedback-message-container">
+          <span class="feedback-label">Результат выполнения:</span>
+          <p id="feedback-message">Система готова к приему команд</p>
+        </div>
+      </section>
+
+      <!-- Right Panel: Dynamic Tasks Board -->
+      <section class="panel board-panel glass" aria-labelledby="board-panel-title">
+        <div class="board-header">
+          <h2 id="board-panel-title">Умная интерактивная доска</h2>
+          <button id="btn-clear-board" class="btn-secondary" title="Очистить все карточки">Очистить</button>
+        </div>
+
+        <div id="tasks-board" class="tasks-board">
+          <!-- Initial Welcome Card -->
+          <div class="task-card welcome-card">
+            <div class="card-tag">Обучение</div>
+            <h3>Добро пожаловать в VoxControl!</h3>
+            <p>Вы можете добавлять карточки голосом. Попробуйте сказать: <strong>«Создать задачу Купить кофе»</strong>.</p>
+            <span class="card-time">Только что</span>
+          </div>
+          
+          <div class="task-card example-card">
+            <div class="card-tag tag-success">Пример</div>
+            <h3>Попробовать смену темы</h3>
+            <p>Скажите: <strong>«Светлая тема»</strong> или <strong>«Космическая тема»</strong>, чтобы мгновенно сменить интерфейс.</p>
+            <span class="card-time">Только что</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Commands List -->
+    <footer class="app-footer glass">
+      <div class="commands-header">
+        <h3>🎙️ Доступные голосовые команды (можно на русском и английском)</h3>
+      </div>
+      <div class="commands-grid">
+        <div class="command-category">
+          <h4>🎨 Темизация</h4>
+          <ul>
+            <li><code>«Темная тема»</code> / <code>«dark mode»</code></li>
+            <li><code>«Светлая тема»</code> / <code>«light mode»</code></li>
+            <li><code>«Космическая тема»</code> / <code>«space mode»</code></li>
+          </ul>
+        </div>
+        <div class="command-category">
+          <h4>📋 Управление доской</h4>
+          <ul>
+            <li><code>«Создать задачу [Текст]»</code></li>
+            <li><code>«Добавить задачу [Текст]»</code></li>
+            <li><code>«Очистить доску»</code> / <code>«Удалить задачи»</code></li>
+          </ul>
+        </div>
+        <div class="command-category">
+          <h4>🤖 Интерактив</h4>
+          <ul>
+            <li><code>«Привет»</code> / <code>«Здравствуй»</code> (приветствие)</li>
+            <li><code>«Помощь»</code> / <code>«Инструкция»</code> (озвучить помощь)</li>
+            <li><code>«Поиск [Текст]»</code> (загуглить ваш запрос)</li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

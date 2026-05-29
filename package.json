@@ -1,0 +1,17 @@
+{
+  "name": "vox-control",
+  "version": "1.0.0",
+  "description": "Premium voice command web dashboard using Web Speech API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "voice-commands",
+    "speech-recognition",
+    "web-speech-api",
+    "speech-synthesis"
+  ],
+  "author": "Antigravity",
+  "license": "MIT"
+}
