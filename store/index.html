@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURA — Интернет-магазин премиальных гаджетов</title>
+  <meta name="description" content="Познакомьтесь с новой линейкой умных титановых гаджетов AURA. Премиальный дизайн, передовые технологии и высокое качество сборки.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="color-theme-titanium">
+  <!-- Glowing Background Orbs -->
+  <div class="glow-container">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+  </div>
+
+  <!-- Main Grid Wrapper -->
+  <div class="page-wrapper">
+    <!-- Header -->
+    <header class="store-header glass">
+      <div class="logo">
+        <span class="logo-orb"></span>
+        <h1>AURA</h1>
+      </div>
+      <nav class="nav-links">
+        <a href="#" class="active">Каталог</a>
+        <a href="#">Технологии</a>
+        <a href="#">Гарантия</a>
+        <a href="#">О нас</a>
+      </nav>
+      <div class="header-actions">
+        <button id="cart-trigger" class="cart-btn" aria-label="Открыть корзину">
+          <svg class="cart-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17 18C15.9 18 15.01 18.9 15.01 20C15.01 21.1 15.9 22 17 22C18.1 22 19 21.1 19 20C19 18.9 18.1 18 17 18ZM7 18C5.9 18 5.01 18.9 5.01 20C5.01 21.1 5.9 22 7 22C8.1 22 9 21.1 9 20C9 18.9 8.1 18 7 18ZM7.2 14.63L7.17 14.55L19.3 12.35C20.1 12.2 20.7 11.5 20.7 10.68L21 4.54C21.1 3.7 20.4 3 19.6 3H5.21L4.27 1H1V3H3L6.6 10.59L5.25 13.04C5.09 13.32 5 13.65 5 14C5 15.1 5.9 16 7 16H21V14H7.42C7.28 14 7.17 13.89 7.2 13.76L7.2 14.63Z" fill="currentColor"/>
+          </svg>
+          <span id="cart-counter" class="cart-counter">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Showcase Product Card (Hero Section) -->
+    <main class="hero-showcase">
+      <div class="product-showcase-card glass" id="main-product-showcase">
+        <!-- Left: Gallery -->
+        <div class="gallery-column">
+          <div class="badge-discount">Скидка -15%</div>
+          <div class="main-image-container">
+            <img src="aura_chrono_watch.png" alt="Умные часы AURA Chrono Titanium" id="main-product-image" class="showcase-img">
+            <div class="glow-radial-overlay" id="product-glow"></div>
+          </div>
+          <div class="thumbnail-row">
+            <button class="thumbnail active" data-img="aura_chrono_watch.png">
+              <img src="aura_chrono_watch.png" alt="Ракурс 1">
+            </button>
+            <div class="thumbnail-placeholder">
+              <span>Titanium case</span>
+            </div>
+            <div class="thumbnail-placeholder">
+              <span>AMOLED display</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Info -->
+        <div class="info-column">
+          <div class="meta-row">
+            <span class="product-category">Умные часы</span>
+            <div class="rating-stars">
+              <span class="stars">★★★★★</span>
+              <span class="rating-val">(48 отзывов)</span>
+            </div>
+          </div>
+
+          <h2 class="product-title" id="showcase-title">AURA Chrono <span class="gradient-text">Titanium Edition</span></h2>
+          
+          <div class="price-container">
+            <span class="current-price" id="showcase-price">28 900 ₽</span>
+            <span class="old-price">34 000 ₽</span>
+            <span class="badge-stock">В наличии</span>
+          </div>
+
+          <p class="product-description">
+            Флагманские смарт-часы нового поколения. Корпус из аэрокосмического титана Grade 5, высококонтрастный AMOLED-дисплей с сапфировым стеклом и инновационная экосистема датчиков AURA Health. До 14 дней автономной работы.
+          </p>
+
+          <!-- Configurator selectors -->
+          <div class="product-configurator">
+            <!-- 1. Color Selector -->
+            <div class="config-group">
+              <span class="config-label">Цвет корпуса и ремешка: <strong id="color-name">Титановый Серый</strong></span>
+              <div class="color-options">
+                <button class="color-btn active" data-color="titanium" data-price="28900" data-name="Титановый Серый" style="background: linear-gradient(135deg, #8e95a5 0%, #4a505e 100%)" title="Титановый Серый"></button>
+                <button class="color-btn" data-color="obsidian" data-price="29900" data-name="Обсидиановый Черный" style="background: linear-gradient(135deg, #2b2b2b 0%, #0d0d0d 100%)" title="Обсидиановый Черный"></button>
+                <button class="color-btn" data-color="aurora" data-price="31900" data-name="Аврора Фиолетовый" style="background: linear-gradient(135deg, #a855f7 0%, #6366f1 100%)" title="Аврора Фиолетовый"></button>
+              </div>
+            </div>
+
+            <!-- 2. Size Selector -->
+            <div class="config-group">
+              <span class="config-label">Размер корпуса:</span>
+              <div class="size-options">
+                <button class="size-btn active" data-size="44">44 мм</button>
+                <button class="size-btn" data-size="46">46 мм (+1 500 ₽)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Add to Cart CTA -->
+          <div class="action-row">
+            <button id="add-to-cart-btn" class="btn-primary-action" data-id="aura-chrono" data-name="AURA Chrono Titanium" data-base-price="28900">
+              <span class="btn-text">Добавить в корзину</span>
+              <span class="btn-icon">🛒</span>
+            </button>
+            <button class="btn-favorite" aria-label="Добавить в избранное">
+              <svg class="heart-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.28 2 8.5C2 5.42 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.09C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.42 22 8.5C22 12.28 18.6 15.36 13.45 20.04L12 21.35Z" fill="currentColor"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Specs Summary -->
+          <div class="specs-preview-grid">
+            <div class="spec-item">
+              <span class="spec-val">до 14 дней</span>
+              <span class="spec-lbl">Автономность</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-val">IP68 / 5ATM</span>
+              <span class="spec-lbl">Влагозащита</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-val">Sapphire</span>
+              <span class="spec-lbl">Стекло дисплея</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Recommended Grid Section (Demonstrating Standard Grid of Product Cards) -->
+    <section class="catalog-section" aria-labelledby="catalog-title">
+      <h3 id="catalog-title" class="section-title">Другие продукты экосистемы <span class="gradient-text">AURA</span></h3>
+      
+      <div class="products-grid">
+        <!-- Card 1: Aura Buds Pro -->
+        <article class="product-card glass" data-id="aura-buds" data-price="12900" data-name="AURA Buds Pro">
+          <div class="card-image-box">
+            <div class="card-glow-element" style="background: rgba(168, 85, 247, 0.15)"></div>
+            <div class="card-emoji">🎧</div>
+          </div>
+          <div class="card-body">
+            <span class="card-category">Аудио</span>
+            <h4 class="card-title">AURA Buds Pro</h4>
+            <p class="card-excerpt">Беспроводные наушники с активным адаптивным шумоподавлением ANC и пространственным звуком 360°.</p>
+            <div class="card-footer">
+              <div class="card-price-block">
+                <span class="card-price">12 900 ₽</span>
+                <span class="card-old-price">15 900 ₽</span>
+              </div>
+              <button class="card-add-btn" aria-label="Быстрое добавление в корзину">➕</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Aura Ring -->
+        <article class="product-card glass" data-id="aura-ring" data-price="19900" data-name="AURA Smart Ring">
+          <div class="card-image-box">
+            <div class="card-glow-element" style="background: rgba(16, 185, 129, 0.15)"></div>
+            <div class="card-emoji">💍</div>
+          </div>
+          <div class="card-body">
+            <span class="card-category">Здоровье</span>
+            <h4 class="card-title">AURA Smart Ring</h4>
+            <p class="card-excerpt">Умное кольцо из ультралегкого титана. Высокоточный мониторинг фаз сна, температуры тела и активности.</p>
+            <div class="card-footer">
+              <div class="card-price-block">
+                <span class="card-price">19 900 ₽</span>
+              </div>
+              <button class="card-add-btn" aria-label="Быстрое добавление в корзину">➕</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: Aura Band -->
+        <article class="product-card glass" data-id="aura-band" data-price="6900" data-name="AURA Band V">
+          <div class="card-image-box">
+            <div class="card-glow-element" style="background: rgba(59, 130, 246, 0.15)"></div>
+            <div class="card-emoji">⚡</div>
+          </div>
+          <div class="card-body">
+            <span class="card-category">Фитнес</span>
+            <h4 class="card-title">AURA Band V</h4>
+            <p class="card-excerpt">Легкий фитнес-трекер с безрамочным изогнутым дисплеем и умными спортивными режимами.</p>
+            <div class="card-footer">
+              <div class="card-price-block">
+                <span class="card-price">6 900 ₽</span>
+                <span class="card-old-price">8 900 ₽</span>
+              </div>
+              <button class="card-add-btn" aria-label="Быстрое добавление в корзину">➕</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- Shopping Cart Side Drawer -->
+  <div id="cart-drawer" class="cart-drawer-overlay">
+    <div class="cart-drawer glass">
+      <div class="cart-drawer-header">
+        <h3>Ваша корзина</h3>
+        <button id="cart-close" class="btn-close" aria-label="Закрыть корзину">✕</button>
+      </div>
+      <div id="cart-items-container" class="cart-items">
+        <!-- Dynamic items will render here -->
+        <div class="cart-empty-message">
+          <p>В корзине пока пусто 🛒</p>
+        </div>
+      </div>
+      <div class="cart-drawer-footer">
+        <div class="total-row">
+          <span>Итого к оплате:</span>
+          <strong id="cart-total-price">0 ₽</strong>
+        </div>
+        <button id="checkout-btn" class="btn-checkout" disabled>Оформить заказ</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
